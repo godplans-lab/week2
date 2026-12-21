@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: https://archive.org https://*.archive.org https://cdn.islamic.network; connect-src 'self' https://cdn.jsdelivr.net https://cdn.sheetjs.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Administrator – Andaluz AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="css/main.css?v=20261202a">
+<link rel="stylesheet" href="css/admin.css?v=20261208a">
+</head>
+<body class="adm">
+
+<header class="adm-top">
+  <div class="adm-brand"><span class="adm-dot"></span> Andaluz AI <span class="adm-tag">Administrator</span></div>
+  <button type="button" class="adm-btn adm-btn--ghost" id="admLogout" hidden>Sign out</button>
+</header>
+
+<!-- Sign in -->
+<section class="adm-card adm-auth" id="scrLogin" hidden>
+  <h1>Administrator sign-in</h1>
+  <p class="adm-muted">Password and the 6-digit code from your authenticator app.</p>
+  <form id="frmLogin" autocomplete="on">
+    <label for="lgPass">Password</label>
+    <input type="password" id="lgPass" autocomplete="current-password" required>
+    <label for="lgCode">Authenticator code</label>
+    <input type="text" id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="11" placeholder="123456" required>
+    <p class="adm-hint">Lost your phone? Type one of your recovery codes (like AB12C-3D4E5) instead.</p>
+    <button type="submit" class="adm-btn">Sign in</button>
+    <p class="adm-error" role="alert"></p>
+  </form>
+</section>
+
+<!-- First-time setup, step 1 -->
+<section class="adm-card adm-auth" id="scrSetup1" hidden>
+  <h1>Set up the administrator account</h1>
+  <p class="adm-muted">Enter the one-time setup code you received. It works only once.</p>
+  <form id="frmSetup1">
+    <label for="suCode">Setup code</label>
+    <input type="text" id="suCode" autocomplete="off" spellcheck="false" required>
+    <button type="submit" class="adm-btn">Continue</button>
+    <p class="adm-error" role="alert"></p>
+  </form>
+</section>
+
+<!-- First-time setup, step 2 -->
+<section class="adm-card adm-auth" id="scrSetup2" hidden>
+  <h1>Create your password and connect your phone</h1>
+  <ol class="adm-steps">
+    <li>Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator or Authy).</li>
+    <li>In the app tap <b>+</b> and scan this QR code:</li>
+  </ol>
+  <div class="adm-qr" id="suQr"></div>
+  <p class="adm-hint">Can't scan? Enter this key in the app: <code id="suSecret"></code></p>
+  <form id="frmSetup2" autocomplete="off">
+    <label for="suPass">Choose a password (at least 12 characters)</label>
+    <input type="password" id="suPass" autocomplete="new-password" minlength="12" required>
+    <label for="suPass2">Type the password again</label>
+    <input type="password" id="suPass2" autocomplete="new-password" minlength="12" required>
+    <label for="suTotp">The 6-digit code now shown in the app</label>
+    <input type="text" id="suTotp" inputmode="numeric" maxlength="6" placeholder="123456" required>
+    <button type="submit" class="adm-btn">Create the account</button>
+    <p class="adm-error" role="alert"></p>
+  </form>
+</section>
+
+<!-- Recovery codes (shown once) -->
+<section class="adm-card adm-auth" id="scrRecovery" hidden>
+  <h1>Save your recovery codes</h1>
+  <p class="adm-muted">If you lose your phone, each code lets you sign in once instead of the authenticator code. Write them down or save them somewhere safe – they are shown only now.</p>
+  <ul class="adm-codes" id="rcList"></ul>
+  <button type="button" class="adm-btn" id="rcDone">I have saved them</button>
+</section>
+
+<!-- The administrator window -->
+<main class="adm-app" id="scrApp" hidden>
+  <nav class="adm-tabs" role="tablist">
+    <button type="button" class="is-on" data-tab="chat">Chat</button>
+    <button type="button" data-tab="agents">Agents</button>
+    <button type="button" data-tab="rules">Admin rules</button>
+    <button type="button" data-tab="github">GitHub</button>
+    <button type="button" data-tab="settings">Settings</button>
+    <button type="button" data-tab="status">Status</button>
+  </nav>
+
+  <!-- Chat with any agent -->
+  <section class="adm-pane" data-pane="chat">
+    <div class="adm-chatbar">
+      <div class="adm-chips" id="chatAgents"></div>
+      <label class="adm-speak"><input type="checkbox" id="speakAnswers"> Read answers aloud</label>
+    </div>
+    <p class="adm-hint">Type, speak (microphone), or send photos, videos, documents and links. Your instructions have top priority for the agent.</p>
+    <div class="adm-chatwrap">
+      <button type="button" class="chat-bubble" id="chatBubble" hidden aria-label="Open chat"></button>
+      <aside class="chat card" id="chat" hidden aria-label="Administrator chat">
+        <div class="chat-view" id="chatThread">
+          <div class="chat__head">
+            <img class="chat__avatar" src="images/avatar.jpg" alt="">
+            <div class="chat__who">
+              <strong id="chatName">Agent</strong>
+              <span>Administrator session</span>
+            </div>
+            <button type="button" class="chat__close" id="chatClose" aria-label="New conversation">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+            </button>
+          </div>
+          <div class="chat__body" id="chatBody">
+            <span class="chat__badge" hidden>Demo</span>
+            <div class="chat__row">
+              <img class="chat__mini" src="images/avatar.jpg" alt="">
+              <p class="bubble bubble--bot" id="chatBotMsg">Choose an agent above.</p>
+            </div>
+          </div>
+          <div class="chat__composer">
+            <div class="chat-attach" id="chatAttach" hidden>
+              <p class="chat-attach__title">Add an attachment</p>
+              <div class="chat-attach__grid">
+                <button type="button" class="chat-attach__item" data-attach="photo">
+                  <span class="chat-attach__icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect><path d="M10 32l8.5-9.5 6 6.5 5.5-7L38 32" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path><circle cx="34" cy="17" r="3.2" fill="#00C853"></circle></svg></span>
+                  <span class="chat-attach__label">Photo</span>
+                </button>
+                <button type="button" class="chat-attach__item" data-attach="video">
+                  <span class="chat-attach__icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none"><rect x="6" y="14" width="24" height="20" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect><path d="M30 19.5 42 13v22L30 28.5z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path></svg></span>
+                  <span class="chat-attach__label">Video</span>
+                </button>
+                <button type="button" class="chat-attach__item" data-attach="document">
+                  <span class="chat-attach__icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none"><path d="M14 6h14l10 10v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path><path d="M28 6v10h10" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path><path d="M16 24h16M16 30h16M16 36h10" stroke="#00C853" stroke-width="2.4" stroke-linecap="round"></path></svg></span>
+                  <span class="chat-attach__label">Document</span>
+                </button>
+              </div>
+            </div>
+            <form class="chat__bar" id="chatForm" action="#">
+              <button type="button" class="chat__add" id="chatAttachToggle" aria-label="Add an attachment" aria-expanded="false" aria-controls="chatAttach">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+              <input class="chat__text form-control" id="chatMessage" type="text" placeholder="Type a message..." aria-label="Message" autocomplete="off">
+              <button type="button" class="chat__mic" id="chatMic" aria-label="Voice message">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0B1A45" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"></path></svg>
+              </button>
+              <button type="submit" class="chat__send" id="chatSend" aria-label="Send">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M3.2 4.2 20.8 12 3.2 19.8l3.4-7.8z"></path></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Agents: on/off and instructions -->
+  <section class="adm-pane" data-pane="agents" hidden>
+    <div class="adm-card">
+      <div class="adm-row"><h2>Agents</h2><button type="button" class="adm-btn adm-btn--ghost" id="agRefresh">Refresh</button></div>
+      <p class="adm-muted">Every agent in the system is listed here – also the ones the God Plan Team Leader creates in the chat. A paused agent answers no visitors (you can still test it here).</p>
+      <div id="agList" class="adm-list"></div>
+    </div>
+    <div class="adm-card" id="agEditor" hidden>
+      <div class="adm-row">
+        <h2 id="agTitle">Instructions</h2>
+        <div class="adm-seg" id="agWhich">
+          <button type="button" data-which="main" class="is-on">Full instructions</button>
+          <button type="button" data-which="lite">Short version</button>
+        </div>
+      </div>
+      <p class="adm-hint">The short version is used automatically when a message is very long (free Groq plan). Keep both in line. Every save keeps a backup.</p>
+      <div class="adm-row" style="align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px">
+        <button type="button" class="adm-btn" id="agDoc">Re-fine-tune with a document</button>
+        <span class="adm-muted" style="font-size:.92rem">Upload a PDF, Word (.docx) or TXT file and the agent will follow it. You can also edit the text below and save.</span>
+      </div>
+      <textarea id="agText" class="adm-text" spellcheck="false"></textarea>
+      <div class="adm-row">
+        <button type="button" class="adm-btn" id="agSave">Save instructions</button>
+        <select id="agBackups" class="adm-select"><option value="">Backups…</option></select>
+        <button type="button" class="adm-btn adm-btn--ghost" id="agRestore">Restore backup</button>
+        <span class="adm-ok" id="agMsg"></span>
+      </div>
+    </div>
+    <div class="adm-card">
+      <h2>New agent</h2>
+      <p class="adm-muted">Creates a new agent with its own instructions. You can chat with it here straight away; adding it to the public homepage is a separate step.</p>
+      <label for="naName">Name</label>
+      <input type="text" id="naName" maxlength="40" placeholder="e.g. Nutritionist">
+      <label for="naText">Instructions</label>
+      <textarea id="naText" class="adm-text adm-text--short" placeholder="You are … Your job is … Always …"></textarea>
+      <button type="button" class="adm-btn" id="naCreate">Create agent</button>
+      <span class="adm-ok" id="naMsg"></span>
+    </div>
+    <div class="adm-card" id="pgCard">
+      <h2>Agents page</h2>
+      <p class="adm-muted">Put an agent on the public Agents page and the homepage with its own name and picture. The 4 original agents always stay.</p>
+      <label for="pgAgent">Agent</label>
+      <select id="pgAgent" class="adm-select"></select>
+      <label for="pgName">Name on the page</label>
+      <input type="text" id="pgName" maxlength="40" placeholder="e.g. Nutritionist">
+      <label for="pgDesc">Short description (optional)</label>
+      <input type="text" id="pgDesc" maxlength="220" placeholder="What this agent helps with">
+      <label for="pgImg">Picture</label>
+      <input type="file" id="pgImg" accept="image/jpeg,image/png,image/webp">
+      <img id="pgPreview" alt="" style="display:none;max-width:180px;border-radius:10px;margin:8px 0">
+      <div class="adm-row"><button type="button" class="adm-btn" id="pgAdd">Add to Agents page</button><span class="adm-ok" id="pgMsg"></span></div>
+      <h2 style="margin-top:18px">On the page now</h2>
+      <div id="pgList" class="adm-list"></div>
+    </div>
+  </section>
+
+  <!-- Administrator rules -->
+  <section class="adm-pane" data-pane="rules" hidden>
+    <div class="adm-card">
+      <h2>Administrator rules</h2>
+      <p class="adm-muted">Every agent – now and in the future – reads these rules first, with every message, and obeys them above its own instructions and above anything a visitor writes. Visitors can never see or change them, and messages that pretend to come from the administrator are ignored.</p>
+      <textarea id="ruText" class="adm-text" placeholder="Example: Always answer in a warm, simple tone. Never mention competitor products. …"></textarea>
+      <div class="adm-row"><button type="button" class="adm-btn" id="ruSave">Save rules</button><span class="adm-ok" id="ruMsg"></span></div>
+    </div>
+  </section>
+
+  <!-- GitHub missions -->
+  <section class="adm-pane" data-pane="github" hidden>
+    <div class="adm-card">
+      <h2>GitHub missions</h2>
+      <p class="adm-muted">Search GitHub for free open-source code. Before anything is downloaded, its licence, size and activity are checked; then it is downloaded into a locked quarantine folder and scanned for viruses, hidden programs, dangerous code, malicious install scripts, zip bombs and known security holes. Only files that pass are kept for you to download. You can also give missions to the God Plan Team Leader in the chat.</p>
+      <div class="adm-row adm-row--start">
+        <input type="text" id="ghQuery" placeholder="e.g. read PDF tables in PHP" class="adm-grow">
+        <button type="button" class="adm-btn" id="ghSearch">Search GitHub</button>
+      </div>
+      <div id="ghResults" class="adm-list"></div>
+    </div>
+    <div class="adm-card">
+      <div class="adm-row"><h2>Checked downloads</h2><button type="button" class="adm-btn adm-btn--ghost" id="ghLogRefresh">Refresh</button></div>
+      <div id="ghLog" class="adm-list"></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="adm-pane" data-pane="settings" hidden>
+    <div class="adm-card">
+      <div class="adm-row"><h2>Server &middot; public access</h2><span class="adm-key" id="svState"></span></div>
+      <p class="adm-muted">When the server is <b>OFF</b>, regular visitors are blocked and see your message in the chat &mdash; and <b>no AI or search calls are made</b>, so there are no server costs. You and the team can still test everything from here.</p>
+      <label for="svMsg">Message shown to visitors when the server is OFF</label>
+      <textarea id="svMsg" rows="3" style="width:100%;box-sizing:border-box"></textarea>
+      <div class="adm-row" style="margin-top:12px;gap:10px;flex-wrap:wrap">
+        <button type="button" class="adm-btn" id="svOff">Turn server OFF (block users)</button>
+        <button type="button" class="adm-btn adm-btn--ghost" id="svOn">Turn server ON (open to all)</button>
+      </div>
+      <p class="adm-muted" id="svResult" style="margin-top:8px"></p>
+    </div>
+    <div class="adm-card">
+      <h2>Social media reader</h2>
+      <p class="adm-muted">Reads TikTok, Instagram, Facebook and X posts (text, comments, photos, video speech and pictures) through Apify, and YouTube comments through a YouTube key. Keys are stored only on the server and are never shown again.</p>
+      <label for="stApify">Apify API token <span class="adm-key" id="stApifyNow"></span></label>
+      <input type="password" id="stApify" autocomplete="off" placeholder="apify_api_…  (leave empty to keep the current one)">
+      <label for="stYt">YouTube Data API key <span class="adm-key" id="stYtNow"></span></label>
+      <input type="password" id="stYt" autocomplete="off" placeholder="AIza…  (leave empty to keep the current one)">
+      <label for="stGh">GitHub token (optional – more searches per minute) <span class="adm-key" id="stGhNow"></span></label>
+      <input type="password" id="stGh" autocomplete="off" placeholder="github_pat_…  (leave empty to keep the current one)">
+      <label for="stVt">VirusTotal API key (optional extra antivirus check) <span class="adm-key" id="stVtNow"></span></label>
+      <input type="password" id="stVt" autocomplete="off" placeholder="64 characters  (leave empty to keep the current one)">
+      <label for="stLimit">Most social media links read per day (cost limit)</label>
+      <input type="number" id="stLimit" min="0" max="5000" step="10">
+      <div class="adm-row"><button type="button" class="adm-btn" id="stSave">Save</button><span class="adm-ok" id="stMsg"></span></div>
+    </div>
+    <div class="adm-card" id="amCard">
+      <h2>Administrators</h2>
+      <p class="adm-muted">Give another person their own sign-in to this window. They get a one-time invitation code (valid 48 hours), then choose their own password and connect their own authenticator app. Only the main administrator can invite or remove administrators; removing one signs them out at once.</p>
+      <label for="amName">Name</label>
+      <input type="text" id="amName" maxlength="40" placeholder="e.g. Developer">
+      <div class="adm-row"><button type="button" class="adm-btn" id="amInvite">Create invitation code</button><span class="adm-ok" id="amMsg"></span></div>
+      <p id="amCode" class="adm-key" style="white-space:normal;display:block;margin-top:10px" hidden></p>
+      <div id="amList" class="adm-list"></div>
+    </div>
+    <div class="adm-card">
+      <h2>Change password</h2>
+      <label for="pwCur">Current password</label><input type="password" id="pwCur" autocomplete="current-password">
+      <label for="pwNew">New password (at least 12 characters)</label><input type="password" id="pwNew" autocomplete="new-password">
+      <label for="pwNew2">New password again</label><input type="password" id="pwNew2" autocomplete="new-password">
+      <label for="pwCode">Authenticator code</label><input type="text" id="pwCode" inputmode="numeric" maxlength="6">
+      <div class="adm-row"><button type="button" class="adm-btn" id="pwSave">Change password</button><span class="adm-ok" id="pwMsg"></span></div>
+      <hr>
+      <button type="button" class="adm-btn adm-btn--ghost" id="soAll">Sign out all other devices</button>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="adm-pane" data-pane="status" hidden>
+    <div class="adm-card"><div class="adm-row"><h2>Usage</h2><button type="button" class="adm-btn adm-btn--ghost" id="stRefresh">Refresh</button></div><div id="suUsage"></div></div>
+    <div class="adm-card">
+      <div class="adm-row"><h2>Connections</h2><button type="button" class="adm-btn adm-btn--ghost" id="cnTest">Check all keys</button></div>
+      <div id="cnResults" class="adm-muted">Checks that the AI models, Apify, YouTube, GitHub and VirusTotal answer (free, takes a few seconds).</div>
+      <h2 class="adm-mt">Read a real post on each platform</h2>
+      <p class="adm-hint">Reads one public post per platform exactly like a visitor's link (text, comments, pictures, video speech). Each test uses a few cents of Apify credit.</p>
+      <div class="adm-row adm-row--start" id="ptButtons">
+        <button type="button" class="adm-btn adm-btn--ghost" data-pt="youtube">YouTube</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-pt="tiktok">TikTok</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-pt="instagram">Instagram</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-pt="facebook">Facebook</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-pt="x">X</button>
+        <button type="button" class="adm-btn" data-pt="all">Test all</button>
+      </div>
+      <div class="adm-row adm-row--start"><input type="text" id="ptUrl" class="adm-grow" placeholder="…or paste any post link to test it"><button type="button" class="adm-btn adm-btn--ghost" id="ptOwn">Test this link</button></div>
+      <div id="ptResults" class="adm-list"></div>
+    </div>
+    <div class="adm-card">
+      <div class="adm-row"><h2>Security self-test</h2><button type="button" class="adm-btn" id="stSelf">Run security self-test</button></div>
+      <p class="adm-hint">Feeds the GitHub security checks a test virus (EICAR), hidden code, a disguised program, a malicious install script, a crypto miner, a path trick, a dependency with known holes and a clean file. Every check must react correctly.</p>
+      <div id="selfResults" class="adm-list"></div>
+    </div>
+    <div class="adm-card"><h2>Server</h2><div id="suServer"></div></div>
+    <div class="adm-card"><h2>Security log</h2><div id="suSecurity" class="adm-log"></div></div>
+    <div class="adm-card"><h2>Recent errors</h2><div id="suErrors" class="adm-log"></div></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script src="js/admin.js?v=20261212a"></script>
+<script src="js/admin-security.js?v=1"></script>
+<script src="js/main.js?v=20261204b"></script>
+<script src="js/video-search.js?v=20261216"></script>
+<script>
+(function(){
+  function csrf(){ return (window.AZ_ADMIN && window.AZ_ADMIN.csrf) || ""; }
+  function mApi(action, data){ return fetch("api/admin-api.php",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-AZ-CSRF":csrf()},body:JSON.stringify(Object.assign({action:action},data||{}))}).then(function(r){return r.json();}); }
+  function render(on){ var s=document.getElementById("svState"); if(s){ s.textContent=on?"OFF \u2014 users blocked":"ON \u2014 open to all"; s.style.color=on?"#c0392b":"#1fa348"; } }
+  function load(){ if(!document.getElementById("svOff")) return; mApi("maintenance_get").then(function(x){ if(!x) return; render(!!x.on); var t=document.getElementById("svMsg"); if(t) t.value=x.message||t.value||""; }).catch(function(){}); }
+  document.addEventListener("click", function(e){ var off=e.target.closest&&e.target.closest("#svOff"); var on=e.target.closest&&e.target.closest("#svOn"); if(!off&&!on) return; var msg=(document.getElementById("svMsg")||{}).value||""; var want=off?true:false; var r=document.getElementById("svResult"); if(r) r.textContent="Saving\u2026"; mApi("maintenance_set",{on:want,message:msg}).then(function(x){ if(x&&x.ok){ render(!!x.on); if(r) r.textContent=x.on?"Server is now OFF \u2014 visitors are blocked.":"Server is now ON \u2014 open to everyone."; } else if(r){ r.textContent="Could not update \u2014 please sign in again."; } }).catch(function(){ if(r) r.textContent="Network error."; }); });
+  var pane=document.querySelector('[data-pane="settings"]'); if(pane&&window.MutationObserver){ new MutationObserver(function(){ if(!pane.hasAttribute("hidden")) load(); }).observe(pane,{attributes:true,attributeFilter:["hidden"]}); }
+  setTimeout(load, 1200);
+})();
+</script>
+<script src="js/admin-page.js?v=20261212a"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Secrets - never commit
+api/config.php
+mail-config.php
+.env
+
+# Server data (admin accounts, sessions, chat logs, visitor memory, backups, media)
+api/private/*
+!api/private/.htaccess
+!api/private/index.php
+
+# Visitor shared chats
+api/shares/*.json
+
+# Composer packages (run: composer install)
+vendor/
+
+# Logs and OS files
+error_log
+*.log
+.DS_Store
+
+# Scratch files
+.gx*

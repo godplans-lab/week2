@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1A45">
+  <title>Our AI Agents – Andaluz AI</title>
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=20261202a">
+  <style>
+    /* Agents that are not live yet: blurred with a "Coming soon" badge */
+    .agent-soon .service-card, .mobile-agent.agent-soon { position: relative; overflow: hidden; }
+    .agent-soon .service-card__media, .agent-soon .mobile-agent__media { filter: blur(1.5px); opacity: .8; }
+    .agent-soon .card-body, .agent-soon .mobile-agent__body { opacity: .6; pointer-events: none; user-select: none; }
+    .soon-badge { position: absolute; top: 12px; right: 12px; z-index: 3; background: #0B1A45; color: #fff;
+      font-weight: 700; font-size: .8rem; letter-spacing: .02em; padding: .35rem .85rem; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(11, 26, 69, .25); }
+    .agent-btn[disabled], .mobile-agent__btn[disabled] { cursor: default; }
+    /* Show the Naturopath's full head in the desktop card */
+    .service-card__media img[src*="naturopath"] { object-position: 50% 12%; }
+  </style>
+  <script src="js/home-i18n.js?v=20261212d"></script>
+  <style id="mobile-fixes">
+    /* Mobile header: logo, language and menu button always on one line; the menu opens as a dropdown */
+    @media (max-width: 991.98px) {
+      .site-header .navbar > .container { flex-wrap: nowrap; position: relative; gap: 8px; }
+      .site-header .navbar-brand { flex: 0 1 auto; min-width: 0; margin-right: 0; }
+      .site-header .site-logo { display: block; max-width: 100%; height: auto; max-height: 48px; width: auto; }
+      .site-header .az-lang.d-lg-none { margin-left: auto !important; margin-right: 0 !important; flex: 0 0 auto; }
+      .site-header .navbar-toggler { flex: 0 0 auto; }
+      .site-header .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; z-index: 1030; background: #fff;
+        padding: .25rem 1rem 1rem; border-bottom: 1px solid #EEF1F4; box-shadow: 0 14px 28px rgba(11, 26, 69, .12); }
+    }
+    @media (max-width: 380px) {
+      .site-header .site-logo { max-height: 40px; }
+      .site-header .az-lang select { padding: 5px 9px 5px 27px; background-position: 8px center; background-size: 14px; }
+      .site-header .navbar-toggler { padding: .25rem .5rem; }
+    }
+
+    /* Phone cards: the "Coming soon" badge sits on the photo, never over the agent's name */
+    .mobile-agent .soon-badge { top: 8px; right: auto; left: 8px; max-width: 96px; white-space: normal; text-align: center;
+      line-height: 1.2; font-size: .68rem; padding: .25rem .55rem; }
+
+    /* Chat box: the hint text stays on one line on small phones */
+    #chatMessage::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 420px) { #chatMessage::placeholder { font-size: .92em; } }
+  </style>
+<link rel="stylesheet" href="css/home2.css?v=6"><style>
+.agents{padding:48px 0 72px}
+.agents .soon-badge{position:absolute;top:12px;right:12px;z-index:3;background:#0B1A45;color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.02em;padding:.35rem .85rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(11,26,69,.25)}
+.agents .agent-soon .service-card{position:relative;overflow:hidden}
+.agents .agent-soon .service-card__media{filter:blur(1.5px);opacity:.8}
+.agents .agent-soon .card-body{opacity:.6;pointer-events:none;user-select:none}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand py-2" href="index.html">
+          <img class="site-logo" src="images/logo.png" alt="Andaluz AI Agents">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            
+            
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy</a></li>
+            <li class="nav-item ms-lg-2 d-none">
+              <button type="button" class="btn btn-primary header-cta" id="headerChatCta">Talk to an agent</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+    <main>
+    <section class="section agents" id="agents">
+      <div class="container">
+        <div class="section-head text-center">
+          <h2 class="section-title">Our AI agents</h2>
+          <p class="section-text">Search and filter the agents below, then start a conversation.</p>
+        </div>
+
+        <label class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input id="search" class="form-control" type="search" placeholder="Search agents or tasks…" autocomplete="off">
+        </label>
+
+
+        <div class="row g-4 mt-3" id="grid" data-extra-agents>
+          <div class="col-12 col-sm-6 col-xl-3" data-category="health">
+            <article class="card service-card h-100">
+              <div class="service-card__media">
+                <img src="images/naturopath.jpg" alt="Naturopath">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <span class="card-label">Health &amp; wellness</span>
+                <h3 class="card-title">Naturopath</h3>
+                <p class="card-text">Support with natural and integrative health, prevention and wellness.</p>
+                <button type="button" class="btn btn-primary agent-btn mt-auto" data-agent="Naturopath">Talk to the agent</button>
+              </div>
+            </article>
+          </div>
+
+
+
+        </div>
+
+        <p class="text-center mt-4" id="azNoResults" hidden style="color:#5b6b7b">No agents match your search.</p>
+        <p class="text-center mt-5"><a href="index.html" class="btn btn-outline-secondary back-home">&larr; Back to home</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container desktop-only">
+      <div class="row g-4 footer-grid">
+        <div class="col-md-5">
+          <a href="index.html">
+            <img class="site-logo site-logo--footer" src="images/logo.png" alt="Andaluz AI Agents">
+          </a>
+          <p class="footer-blurb">Knowledge that turns into action — specialized AI agents for real work.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="index.html#why">Why Andaluz</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="mailto:support@andaluzai.com">support@andaluzai.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mobile-only">
+      <div class="mobile-footer">
+        <a href="index.html" class="mobile-footer__brand">
+          <img class="site-logo site-logo--footer" src="images/logo.png" alt="Andaluz AI Agents">
+        </a>
+        <nav class="mobile-footer__links" aria-label="Footer">
+          <a href="contact.html">Contact</a>
+          <span aria-hidden="true">|</span>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-bubble" id="chatBubble" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C7 4 3.5 7 3.5 11c0 2 1 3.8 2.6 5L5 20l4.2-1.9c.9.3 1.8.4 2.8.4 5 0 8.5-3 8.5-7s-3.5-7.5-8.5-7.5Z"></path></svg>
+  </button>
+
+  <aside class="chat card" id="chat" hidden="" aria-label="Andaluz chat">
+    <div class="chat-view" id="chatSuggest">
+      <div class="chat-suggest__head">
+        <button type="button" class="chat-suggest__back" id="chatSuggestBack" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00C853" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
+        </button>
+        <div class="chat-suggest__title">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M9 18h6M10 21h4" stroke="#00C853" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 3a6 6 0 0 0-3.5 10.8c.6.4 1 1 1.1 1.7h4.8c.1-.7.5-1.3 1.1-1.7A6 6 0 0 0 12 3z" stroke="#00C853" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+          <span>Suggest an agent</span>
+        </div>
+        <button type="button" class="chat-suggest__close" id="chatSuggestClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <form class="chat-suggest" id="suggestForm" action="#" novalidate="">
+        <h2 class="chat-suggest__heading">What should we build next?</h2>
+        <p class="chat-suggest__lead">Tell us what you need help with. Your idea could inspire our next free AI agent.</p>
+
+        <label class="chat-suggest__label" for="suggestName">Agent name (optional)</label>
+        <input class="chat-suggest__input form-control" type="text" id="suggestName" name="agent_name" placeholder="e.g. Travel Planner" autocomplete="off">
+
+        <label class="chat-suggest__label" for="suggestIdea">What should this agent help with?</label>
+        <textarea class="chat-suggest__input chat-suggest__textarea form-control" id="suggestIdea" name="idea" rows="4" placeholder="Describe the task or problem you would like it to solve..." required=""></textarea>
+
+        <label class="chat-suggest__label" for="suggestEmail">Email (optional)</label>
+        <input class="chat-suggest__input form-control" type="email" id="suggestEmail" name="email" placeholder="For updates about your suggestion" autocomplete="email">
+        <p class="chat-suggest__hint">Only if you would like us to contact you.</p>
+
+        <button type="submit" class="chat-suggest__submit" id="suggestSubmit">
+          Send suggestion
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+        <p class="chat-suggest__thanks">Thank you for helping us build useful tools for everyone.</p>
+      </form>
+    </div>
+
+    <div class="chat-view" id="chatThread" hidden="">
+      <div class="chat__head">
+        <img class="chat__avatar" src="images/avatar.jpg" alt="">
+        <div class="chat__who">
+          <strong id="chatName">Andaluz Agent</strong>
+          <span>AI agent</span>
+        </div>
+        <button type="button" class="chat__close" id="chatClose" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+        </button>
+      </div>
+      <div class="chat__body" id="chatBody">
+        <span class="chat__badge">Demo</span>
+        <div class="chat__row">
+          <img class="chat__mini" src="images/avatar.jpg" alt="">
+          <p class="bubble bubble--bot" id="chatBotMsg">Hello! How can I help you today?</p>
+        </div>
+      </div>
+      <div class="chat__composer">
+        <div class="chat-attach" id="chatAttach" hidden="">
+          <p class="chat-attach__title">Add an attachment</p>
+          <div class="chat-attach__grid">
+            <button type="button" class="chat-attach__item" data-attach="photo">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <rect x="6" y="10" width="36" height="28" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect>
+                  <path d="M10 32l8.5-9.5 6 6.5 5.5-7L38 32" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <circle cx="34" cy="17" r="3.2" fill="#00C853"></circle>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Photo</span>
+            </button>
+            <button type="button" class="chat-attach__item" data-attach="video">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <rect x="6" y="14" width="24" height="20" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect>
+                  <path d="M30 19.5 42 13v22L30 28.5z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Video</span>
+            </button>
+            <button type="button" class="chat-attach__item" data-attach="document">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <path d="M14 6h14l10 10v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <path d="M28 6v10h10" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <path d="M16 24h16M16 30h16M16 36h10" stroke="#00C853" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Document</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="chat__bar" id="chatForm" action="#" onsubmit="return false;">
+          <button type="button" class="chat__add" id="chatAttachToggle" aria-label="Add an attachment" aria-expanded="false" aria-controls="chatAttach">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          </button>
+          <input class="chat__text form-control" id="chatMessage" type="text" placeholder="Type a message..." aria-label="Message" autocomplete="off">
+          <button type="button" class="chat__mic" id="chatMic" aria-label="Voice message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0B1A45" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"></path>
+            </svg>
+          </button>
+          <button type="submit" class="chat__send" id="chatSend" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M3.2 4.2 20.8 12 3.2 19.8l3.4-7.8z"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/home2.js?v=1"></script>
+  <script src="js/main.js?v=20261218p"></script>
+  <script src="js/video-search.js?v=20261218a"></script>
+  <script src="js/page-agents.js?v=20261222a"></script>
+  <script src="js/chat-voice.js?v=20261212b"></script>
+
+
+</body></html>
