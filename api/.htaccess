@@ -1,0 +1,5 @@
+# Block direct web access to the secret config, the agents' instructions and the internal libraries.
+<FilesMatch "^(config\.php|.*-prompt\.md|lib-.*\.php|.*-knowledge\.md)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

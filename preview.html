@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1A45">
+  <title>Andaluz AI – I’m here to solve your problems</title>
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=20261202a">
+  <style>
+    /* Agents that are not live yet: blurred with a "Coming soon" badge */
+    .agent-soon .service-card, .mobile-agent.agent-soon { position: relative; overflow: hidden; }
+    .agent-soon .service-card__media, .agent-soon .mobile-agent__media { filter: blur(1.5px); opacity: .8; }
+    .agent-soon .card-body, .agent-soon .mobile-agent__body { opacity: .6; pointer-events: none; user-select: none; }
+    .soon-badge { position: absolute; top: 12px; right: 12px; z-index: 3; background: #0B1A45; color: #fff;
+      font-weight: 700; font-size: .8rem; letter-spacing: .02em; padding: .35rem .85rem; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(11, 26, 69, .25); }
+    .agent-btn[disabled], .mobile-agent__btn[disabled] { cursor: default; }
+    /* Show the Naturopath's full head in the desktop card */
+    .service-card__media img[src*="naturopath"] { object-position: 50% 12%; }
+  </style>
+  <script src="js/home-i18n.js?v=20261202a"></script>
+  <style id="mobile-fixes">
+    /* Mobile header: logo, language and menu button always on one line; the menu opens as a dropdown */
+    @media (max-width: 991.98px) {
+      .site-header .navbar > .container { flex-wrap: nowrap; position: relative; gap: 8px; }
+      .site-header .navbar-brand { flex: 0 1 auto; min-width: 0; margin-right: 0; }
+      .site-header .site-logo { display: block; max-width: 100%; height: auto; max-height: 48px; width: auto; }
+      .site-header .az-lang.d-lg-none { margin-left: auto !important; margin-right: 0 !important; flex: 0 0 auto; }
+      .site-header .navbar-toggler { flex: 0 0 auto; }
+      .site-header .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; z-index: 1030; background: #fff;
+        padding: .25rem 1rem 1rem; border-bottom: 1px solid #EEF1F4; box-shadow: 0 14px 28px rgba(11, 26, 69, .12); }
+    }
+    @media (max-width: 380px) {
+      .site-header .site-logo { max-height: 40px; }
+      .site-header .az-lang select { padding: 5px 9px 5px 27px; background-position: 8px center; background-size: 14px; }
+      .site-header .navbar-toggler { padding: .25rem .5rem; }
+    }
+
+    /* Phone cards: the "Coming soon" badge sits on the photo, never over the agent's name */
+    .mobile-agent .soon-badge { top: 8px; right: auto; left: 8px; max-width: 96px; white-space: normal; text-align: center;
+      line-height: 1.2; font-size: .68rem; padding: .25rem .55rem; }
+
+    /* Chat box: the hint text stays on one line on small phones */
+    #chatMessage::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 420px) { #chatMessage::placeholder { font-size: .92em; } }
+  </style>
+<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="css/home2.css?v=5"></head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand py-2" href="index.html">
+          <img class="site-logo" src="images/logo.png" alt="Andaluz AI Agents">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            
+            
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy</a></li>
+            <li class="nav-item ms-lg-2 d-none">
+              <button type="button" class="btn btn-primary header-cta" id="headerChatCta">Talk to an agent</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+    <section class="pb-hero" id="top">
+    <div class="pb-hero__bg" aria-hidden="true"><span class="pb-hero__circle"></span><span class="pb-hero__dots"></span></div>
+    <div class="container pb-hero__inner">
+      <div class="pb-hero__copy">
+        <h1 class="pb-hero__title"><span data-t="t1">I’m here to</span> <span data-t="t2">solve your</span> <span class="pb-hero__accent"><span data-t="t3">problems.</span><svg class="pb-hero__swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C70 5 170 2 296 9" fill="none" stroke="#00C853" stroke-width="6" stroke-linecap="round"></path></svg></span></h1>
+        <p class="pb-hero__text" data-t="text">Tell me what you need, and let’s find the best solution together — quickly, practically and personalized.</p>
+        <ul class="pb-hero__chips">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z" fill="none" stroke="#00C853" stroke-width="2" stroke-linejoin="round"></path></svg><span data-t="c1">Fast answers</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#00C853" stroke-width="2"></circle><circle cx="12" cy="12" r="5" fill="none" stroke="#00C853" stroke-width="2"></circle><circle cx="12" cy="12" r="1.6" fill="#00C853"></circle></svg><span data-t="c2">Practical solutions</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z M3 12.5l9 5 9-5 M3 16.5l9 5 9-5" fill="none" stroke="#00C853" stroke-width="2" stroke-linejoin="round"></path></svg><span data-t="c3">Support across multiple areas</span></li>
+        </ul>
+      </div>
+      <div class="pb-hero__photo">
+        <img src="images/founder.avif?v=1" alt="Founder of Andaluz AI with his black cat" width="820" height="894" fetchpriority="high">
+      </div>
+      <form class="pb-chat" id="heroChat" action="#" autocomplete="off">
+        <div class="pb-chat__head">
+          <img src="images/favicon.png" alt="" class="pb-chat__logo" width="56" height="56">
+          <div><strong>Andaluz AI</strong><span data-t="sub">Personal Assistant</span></div>
+        </div>
+        <p class="pb-chat__bubble" data-t-html="hello">Hello! I’m your Andaluz AI assistant. Tell me <b>your problem</b> or what you need to solve, and I’ll help you find the <b>best solution</b>.</p>
+        <div class="pb-chat__bar">
+          <button type="button" class="pb-chat__add" id="heroAttach" aria-label="Add a photo, video or document"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path></svg></button>
+          <div class="pb-chat__field">
+            <input type="text" id="heroMessage" placeholder="Type your message..." data-t-ph="ph" aria-label="Your message" enterkeyhint="send">
+            <button type="button" class="pb-chat__mic" id="heroMic" aria-label="Speak your message"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B1A45" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"></path></svg></button>
+          </div>
+          <button type="submit" class="pb-chat__send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.2 4.2 20.8 12 3.2 19.8l3.4-7.8z" fill="#fff"></path></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <main>
+  <section class="explore-banner" aria-labelledby="exploreBannerTitle">
+    <style>
+      .explore-banner{position:relative;overflow:hidden;background:linear-gradient(135deg,#eafaf0 0%,#f5fbf7 45%,#ffffff 100%);padding:58px 20px 66px;text-align:center}
+      .explore-banner .eb-blob{position:absolute;border-radius:50%;opacity:.55;z-index:0}
+      .explore-banner .eb-blob.b1{width:420px;height:420px;background:radial-gradient(circle,#c9f0d8,transparent 70%);top:-130px;left:-120px}
+      .explore-banner .eb-blob.b2{width:480px;height:480px;background:radial-gradient(circle,#d7f3e3,transparent 70%);bottom:-170px;right:-140px}
+      .explore-banner .eb-inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+      .explore-banner .eb-visual{position:relative;width:300px;height:300px;margin:0 auto 28px}
+      .explore-banner .eb-photo-wrap{width:300px;height:300px;border-radius:38% 42% 44% 40%/44% 40% 42% 38%;overflow:hidden;box-shadow:0 22px 50px rgba(16,90,45,.18)}.explore-banner .eb-photo{width:142%;height:142%;object-fit:cover;object-position:33% 20%;display:block}
+      .explore-banner .eb-chip{position:absolute;width:66px;height:66px;background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(16,90,45,.16);display:flex;align-items:center;justify-content:center}
+      .explore-banner .eb-chip svg{width:34px;height:34px;stroke:#22a447;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .explore-banner .eb-chip.c1{top:40px;left:-10px}
+      .explore-banner .eb-chip.c2{top:-10px;right:26px}
+      .explore-banner .eb-chip.c3{top:126px;right:-12px}
+      .explore-banner h2{font-size:52px;line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-1px}
+      .explore-banner h2 .nv{color:#0b1f3a}.explore-banner h2 .gr{color:#22a447}
+      .explore-banner p.eb-sub{font-size:20px;color:#5b6b7b;margin:0 auto 30px;max-width:520px;line-height:1.4}
+      .explore-banner .eb-btn{display:inline-flex;align-items:center;gap:10px;background:#1fa348;color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:16px 40px;border-radius:999px;box-shadow:0 12px 28px rgba(31,163,72,.32);transition:transform .15s,box-shadow .15s}
+      .explore-banner .eb-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(31,163,72,.4)}
+      @media(max-width:600px){.explore-banner h2{font-size:40px}.explore-banner p.eb-sub{font-size:17px}.explore-banner .eb-visual{width:250px;height:250px}.explore-banner .eb-photo-wrap{width:250px;height:250px}.explore-banner .eb-chip{width:58px;height:58px}}
+    </style>
+    <span class="eb-blob b1"></span><span class="eb-blob b2"></span>
+    <div class="eb-inner">
+      <div class="eb-visual">
+        <div class="eb-photo-wrap"><img class="eb-photo" src="data:image/jpeg;base64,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" alt="Explore Andaluz AI agents" loading="lazy"></div>
+        <span class="eb-chip c1" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M4 19c0-3 2.4-5 5-5s5 2 5 5"/><path d="M15 19c0-2.2 1.3-3.7 3-3.7s3 1.5 3 3.7"/></svg></span>
+        <span class="eb-chip c2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 5v3"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1.1" fill="#22a447" stroke="none"/><circle cx="14.5" cy="13" r="1.1" fill="#22a447" stroke="none"/></svg></span>
+        <span class="eb-chip c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19v-7"/><path d="M12 19V5"/><path d="M19 19v-5"/></svg></span>
+      </div>
+      <h2 id="exploreBannerTitle"><span class="nv">Explore </span><span class="gr">Agents</span></h2>
+      <p class="eb-sub">Discover Andaluz AI&rsquo;s AI agents and find the ideal solution for your needs.</p>
+      <a href="agents.html" class="eb-btn">Explore agents <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+    
+
+    
+
+    <section class="donate" id="donate" aria-labelledby="donateTitle">
+      <style>
+        .donate{padding:56px 0;background:#fff}
+        .donate__card{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;background:#FAF7F4;border-radius:28px;padding:56px}
+        .donate__eyebrow{display:inline-block;border-left:3px solid #4A6B2A;padding-left:14px;color:#3F5F22;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;line-height:1.3;margin:0 0 22px}
+        .donate__title{font-weight:800;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-.02em;color:#1E2320;margin:0 0 22px}
+        .donate__mark{position:relative;white-space:nowrap}
+        .donate__mark svg{position:absolute;left:-1%;bottom:-.2em;width:95%;height:.3em;fill:none;stroke:#9DB07F;stroke-width:3;stroke-linecap:round;overflow:visible}
+        .donate__lead{font-size:1.15rem;color:#3B403D;max-width:34rem;margin:0 0 30px;line-height:1.55}
+        .donate__btn{display:inline-flex;align-items:center;gap:14px;background:#4A6B2A;color:#fff;font-weight:700;font-size:1.25rem;padding:16px 34px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(74,107,42,.25);transition:background .2s,transform .2s}
+        .donate__btn:hover,.donate__btn:focus{background:#3C5922;color:#fff;transform:translateY(-1px)}
+        .donate__btn svg{width:1.3em;height:1.3em}
+        .donate__note{color:#6B706C;margin:18px 0 0;font-size:.98rem}
+        .donate__art{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:0 auto}
+        .donate__ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4A6B2A;stroke-opacity:.4;stroke-width:1.2}
+        .donate__tile{position:absolute;display:grid;place-items:center;width:28%;height:28%;background:#FDFCF8;border-radius:22px;box-shadow:0 10px 30px rgba(30,35,32,.08);color:#4A6B2A}
+        .donate__tile svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+        .donate__tile--c{width:44%;height:44%;left:28%;top:28%;border-radius:30px;box-shadow:0 18px 50px rgba(74,107,42,.14)}
+        .donate__tile--c svg{width:56%;height:56%}
+        .donate__tile--tl{left:0;top:2%}.donate__tile--tr{right:0;top:2%}.donate__tile--bl{left:0;bottom:2%}.donate__tile--br{right:0;bottom:2%}
+        @media (max-width:991px){.donate__card{grid-template-columns:1fr;padding:40px 32px;gap:32px}.donate__art{max-width:300px}}
+        @media (max-width:575px){.donate{padding:20px 0 28px}.donate__card{padding:26px 20px 28px;border-radius:22px;gap:22px}.donate__art{order:-1;max-width:210px}.donate__tile{border-radius:16px}.donate__tile--c{border-radius:22px}.donate__eyebrow{font-size:.74rem;letter-spacing:.18em;margin-bottom:14px}.donate__title{font-size:1.85rem;margin-bottom:22px}.donate__lead{font-size:1rem;margin-bottom:22px}.donate__btn{display:flex;justify-content:center;width:100%;font-size:1.1rem;padding:15px 24px}.donate__note{text-align:center;font-size:.9rem;margin-top:12px}}
+      </style>
+      <div class="container">
+        <div class="donate__card">
+          <div class="donate__text">
+            <p class="donate__eyebrow">Built for the community</p>
+            <h2 class="donate__title" id="donateTitle">Knowledge should be accessible to <span class="donate__mark">everyone.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 2 140 2 197 7"></path></svg></span></h2>
+            <p class="donate__lead">Andaluz is built to serve the community. Your support helps us keep our AI agents free and available to everyone.</p>
+            <a class="donate__btn" href="https://gofund.me/e4def4c92" target="_blank" rel="noopener noreferrer">Donate Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <p class="donate__note">Help us keep our AI tools free for everyone.</p>
+          </div>
+          <div class="donate__art" aria-hidden="true">
+            <svg class="donate__ring" viewBox="0 0 400 400"><circle cx="200" cy="200" r="188"></circle></svg>
+            <div class="donate__tile donate__tile--tl"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v4M8 19h4"></path></svg></div>
+            <div class="donate__tile donate__tile--tr"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.6 9.4A2 2 0 0 0 6.1 21.5h11.8a2 2 0 0 0 1.7-3.1L14 9V3"></path><path d="M7 15h10"></path></svg></div>
+            <div class="donate__tile donate__tile--c"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><circle cx="5" cy="10" r="2.2"></circle><circle cx="19" cy="10" r="2.2"></circle><path d="M6.5 20a5.5 5.5 0 0 1 11 0M1.5 20a4 4 0 0 1 5-3.8M22.5 20a4 4 0 0 0-5-3.8"></path></svg></div>
+            <div class="donate__tile donate__tile--bl"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14"></path><path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg></div>
+            <div class="donate__tile donate__tile--br"><svg viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"></path><path d="M4 12h3.5l1.5-3 3 6 1.5-3H20"></path></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container desktop-only">
+      <div class="row g-4 footer-grid">
+        <div class="col-md-5">
+          <a href="index.html">
+            <img class="site-logo site-logo--footer" src="images/logo.png" alt="Andaluz AI Agents">
+          </a>
+          <p class="footer-blurb">Knowledge that turns into action — specialized AI agents for real work.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="index.html#why">Why Andaluz</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="mailto:support@andaluzai.com">support@andaluzai.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mobile-only">
+      <div class="mobile-footer">
+        <a href="index.html" class="mobile-footer__brand">
+          <img class="site-logo site-logo--footer" src="images/logo.png" alt="Andaluz AI Agents">
+        </a>
+        <nav class="mobile-footer__links" aria-label="Footer">
+          <a href="contact.html">Contact</a>
+          <span aria-hidden="true">|</span>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-bubble" id="chatBubble" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C7 4 3.5 7 3.5 11c0 2 1 3.8 2.6 5L5 20l4.2-1.9c.9.3 1.8.4 2.8.4 5 0 8.5-3 8.5-7s-3.5-7.5-8.5-7.5Z"></path></svg>
+  </button>
+
+  <aside class="chat card" id="chat" hidden="" aria-label="Andaluz chat">
+    <div class="chat-view" id="chatSuggest">
+      <div class="chat-suggest__head">
+        <button type="button" class="chat-suggest__back" id="chatSuggestBack" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00C853" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
+        </button>
+        <div class="chat-suggest__title">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M9 18h6M10 21h4" stroke="#00C853" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 3a6 6 0 0 0-3.5 10.8c.6.4 1 1 1.1 1.7h4.8c.1-.7.5-1.3 1.1-1.7A6 6 0 0 0 12 3z" stroke="#00C853" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+          <span>Suggest an agent</span>
+        </div>
+        <button type="button" class="chat-suggest__close" id="chatSuggestClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <form class="chat-suggest" id="suggestForm" action="#" novalidate="">
+        <h2 class="chat-suggest__heading">What should we build next?</h2>
+        <p class="chat-suggest__lead">Tell us what you need help with. Your idea could inspire our next free AI agent.</p>
+
+        <label class="chat-suggest__label" for="suggestName">Agent name (optional)</label>
+        <input class="chat-suggest__input form-control" type="text" id="suggestName" name="agent_name" placeholder="e.g. Travel Planner" autocomplete="off">
+
+        <label class="chat-suggest__label" for="suggestIdea">What should this agent help with?</label>
+        <textarea class="chat-suggest__input chat-suggest__textarea form-control" id="suggestIdea" name="idea" rows="4" placeholder="Describe the task or problem you would like it to solve..." required=""></textarea>
+
+        <label class="chat-suggest__label" for="suggestEmail">Email (optional)</label>
+        <input class="chat-suggest__input form-control" type="email" id="suggestEmail" name="email" placeholder="For updates about your suggestion" autocomplete="email">
+        <p class="chat-suggest__hint">Only if you would like us to contact you.</p>
+
+        <button type="submit" class="chat-suggest__submit" id="suggestSubmit">
+          Send suggestion
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+        <p class="chat-suggest__thanks">Thank you for helping us build useful tools for everyone.</p>
+      </form>
+    </div>
+
+    <div class="chat-view" id="chatThread" hidden="">
+      <div class="chat__head">
+        <img class="chat__avatar" src="images/avatar.jpg" alt="">
+        <div class="chat__who">
+          <strong id="chatName">Andaluz Agent</strong>
+          <span>AI agent</span>
+        </div>
+        <button type="button" class="chat__close" id="chatClose" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+        </button>
+      </div>
+      <div class="chat__body" id="chatBody">
+        <span class="chat__badge">Demo</span>
+        <div class="chat__row">
+          <img class="chat__mini" src="images/avatar.jpg" alt="">
+          <p class="bubble bubble--bot" id="chatBotMsg">Hello! How can I help you today?</p>
+        </div>
+      </div>
+      <div class="chat__composer">
+        <div class="chat-attach" id="chatAttach" hidden="">
+          <p class="chat-attach__title">Add an attachment</p>
+          <div class="chat-attach__grid">
+            <button type="button" class="chat-attach__item" data-attach="photo">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <rect x="6" y="10" width="36" height="28" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect>
+                  <path d="M10 32l8.5-9.5 6 6.5 5.5-7L38 32" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <circle cx="34" cy="17" r="3.2" fill="#00C853"></circle>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Photo</span>
+            </button>
+            <button type="button" class="chat-attach__item" data-attach="video">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <rect x="6" y="14" width="24" height="20" rx="4" stroke="#0B1A45" stroke-width="2.2"></rect>
+                  <path d="M30 19.5 42 13v22L30 28.5z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Video</span>
+            </button>
+            <button type="button" class="chat-attach__item" data-attach="document">
+              <span class="chat-attach__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                  <path d="M14 6h14l10 10v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <path d="M28 6v10h10" stroke="#0B1A45" stroke-width="2.2" stroke-linejoin="round"></path>
+                  <path d="M16 24h16M16 30h16M16 36h10" stroke="#00C853" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="chat-attach__label">Document</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="chat__bar" id="chatForm" action="#" onsubmit="return false;">
+          <button type="button" class="chat__add" id="chatAttachToggle" aria-label="Add an attachment" aria-expanded="false" aria-controls="chatAttach">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          </button>
+          <input class="chat__text form-control" id="chatMessage" type="text" placeholder="Type a message..." aria-label="Message" autocomplete="off">
+          <button type="button" class="chat__mic" id="chatMic" aria-label="Voice message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0B1A45" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"></path>
+            </svg>
+          </button>
+          <button type="submit" class="chat__send" id="chatSend" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M3.2 4.2 20.8 12 3.2 19.8l3.4-7.8z"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/home2.js?v=1"></script>
+  <script src="js/main.js?v=20261204c"></script>
+
+
+</body></html>

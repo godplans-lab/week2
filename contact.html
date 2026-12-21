@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1A45">
+  <title>Contact — Andaluz AI Agents</title>
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=20261202a">
+  <script src="js/home-i18n.js?v=20261212d"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand py-2" href="index.html">
+          <img class="site-logo" src="images/logo.png" alt="Andaluz AI Agents">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html#agents">Agents</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#why">Why Andaluz</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy</a></li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary header-cta" id="headerChatCta" href="index.html#agents">Talk to an agent</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">Contact</h1>
+      <p class="page-hero__text">Questions about Andaluz AI Agents? Send us a message.</p>
+    </div>
+  </section>
+
+  <main class="site-main">
+    <div class="container">
+      <div class="row g-5 justify-content-center">
+        <div class="col-12 col-lg-7">
+          <form class="page-form" id="contactForm" action="send-contact.php" method="post" novalidate>
+            <div class="form-alert" id="formAlert" role="alert" aria-live="polite" tabindex="-1" hidden>
+              <span class="form-alert__icon" aria-hidden="true"></span>
+              <span class="form-alert__text" id="formAlertText"></span>
+            </div>
+            <div class="mb-3" hidden aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="name">Name</label>
+              <input class="form-control" type="text" id="name" name="name" autocomplete="name" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="subject">Subject</label>
+              <input class="form-control" type="text" id="subject" name="subject" required>
+              <div class="invalid-feedback">Please enter a subject.</div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="6" required></textarea>
+              <div class="invalid-feedback">Please enter your message.</div>
+            </div>
+            <button type="submit" class="btn btn-primary agent-btn" id="contactSubmit">
+              <span class="btn-label">Send message</span>
+              <span class="btn-loader" aria-hidden="true" hidden>
+                <span class="btn-spinner"></span>
+                Sending…
+              </span>
+            </button>
+          </form>
+        </div>
+        <div class="col-12 col-lg-4">
+          <aside class="page-aside">
+            <h2 class="page-aside__title">Reach us</h2>
+            <p class="page-aside__text">We usually reply within 1–2 business days.</p>
+            <dl class="page-aside__list">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:support@andaluzai.com">support@andaluzai.com</a></dd>
+              </div>
+              <div>
+                <dt>Support</dt>
+                <dd><a href="mailto:support@andaluzai.com">support@andaluzai.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-grid">
+        <div class="col-md-5">
+          <a href="index.html">
+            <img class="site-logo site-logo--footer" src="images/logo.png" alt="Andaluz AI Agents">
+          </a>
+          <p class="footer-blurb">Knowledge that turns into action — specialized AI agents for real work.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#agents">Agents</a></li>
+            <li><a href="index.html#why">Why Andaluz</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="mailto:support@andaluzai.com">support@andaluzai.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('contactForm');
+      var alertEl = document.getElementById('formAlert');
+      var alertText = document.getElementById('formAlertText');
+      var submit = document.getElementById('contactSubmit');
+      var btnLabel = submit && submit.querySelector('.btn-label');
+      var btnLoader = submit && submit.querySelector('.btn-loader');
+      if (!form || !submit || !alertEl || !alertText) return;
+
+      var MSG = {
+        validation: 'Please fix the highlighted fields and try again.',
+        loading: 'Sending your message…',
+        success: 'Thanks — your message was sent successfully.',
+        server: 'Something went wrong while sending. Please try again.',
+        network: 'Could not reach the server. Check your connection and try again.'
+      };
+
+      var fields = ['name', 'email', 'subject', 'message'].map(function (id) {
+        return document.getElementById(id);
+      });
+
+      function showAlert(type, message) {
+        alertEl.hidden = false;
+        alertEl.className = 'form-alert form-alert--' + type;
+        alertText.textContent = window.AZ_t ? window.AZ_t(message) : message;
+        alertEl.focus();
+      }
+
+      function hideAlert() {
+        alertEl.hidden = true;
+        alertEl.className = 'form-alert';
+        alertText.textContent = '';
+      }
+
+      function setLoading(isLoading) {
+        form.classList.toggle('is-loading', isLoading);
+        submit.disabled = isLoading;
+        submit.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+        if (btnLabel) btnLabel.hidden = isLoading;
+        if (btnLoader) btnLoader.hidden = !isLoading;
+        fields.forEach(function (field) {
+          if (!field) return;
+          // Use readOnly so values stay in FormData (disabled fields are omitted)
+          field.readOnly = isLoading;
+        });
+      }
+
+      function clearFieldErrors() {
+        form.classList.remove('was-validated');
+        fields.forEach(function (field) {
+          if (!field) return;
+          field.classList.remove('is-invalid');
+        });
+      }
+
+      function validate() {
+        clearFieldErrors();
+        var valid = true;
+        var firstInvalid = null;
+
+        fields.forEach(function (field) {
+          if (!field) return;
+          var ok = field.checkValidity();
+          if (!ok) {
+            field.classList.add('is-invalid');
+            valid = false;
+            if (!firstInvalid) firstInvalid = field;
+          }
+        });
+
+        if (!valid) {
+          form.classList.add('was-validated');
+          showAlert('error', MSG.validation);
+          if (firstInvalid) firstInvalid.focus();
+        }
+
+        return valid;
+      }
+
+      fields.forEach(function (field) {
+        if (!field) return;
+        field.addEventListener('input', function () {
+          if (!field.checkValidity()) return;
+          field.classList.remove('is-invalid');
+          var stillInvalid = fields.some(function (f) {
+            return f && f.classList.contains('is-invalid');
+          });
+          if (!stillInvalid && alertEl.classList.contains('form-alert--error')) {
+            hideAlert();
+          }
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideAlert();
+
+        if (!validate()) return;
+
+        var payload = new FormData(form);
+        setLoading(true);
+        showAlert('loading', MSG.loading);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: payload,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (res) {
+            return res.text().then(function (text) {
+              var data = null;
+              try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+              return { httpOk: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.data && result.data.ok) {
+              form.reset();
+              clearFieldErrors();
+              showAlert('success', result.data.message || MSG.success);
+              return;
+            }
+
+            showAlert('error', (result.data && result.data.message) ? result.data.message : MSG.server);
+          })
+          .catch(function () {
+            showAlert('error', MSG.network);
+          })
+          .finally(function () {
+            setLoading(false);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
